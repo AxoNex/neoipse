@@ -71,6 +71,7 @@ public class HttpManager {
     private HttpManager() {
         this.executorService = Executors.newFixedThreadPool(10);
         this.httpClient = HttpClient.newBuilder()
+                .version(HttpClient.Version.HTTP_1_1) // 强制使用 HTTP/1.1
                 .connectTimeout(CONNECT_TIMEOUT)
                 .executor(executorService)
                 .build();
